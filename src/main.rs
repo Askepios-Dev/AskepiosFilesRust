@@ -48,7 +48,6 @@ fn main() {
             }
 
             fs::rename(&path, &ruta_archivo_final).expect("No se pudo mover el archivo");
-
             println!("Movido: {:?} -> {:?}", nombre_archivo, carpeta_destino);
         }
     }
