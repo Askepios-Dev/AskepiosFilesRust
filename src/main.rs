@@ -30,7 +30,22 @@ fn main() {
             fs::create_dir_all(&ruta_carpeta_destino).expect("No se pudo crear la carpeta");
 
             let nombre_archivo = path.file_name().unwrap();
-            let ruta_archivo_final = ruta_carpeta_destino.join(nombre_archivo);
+            let mut ruta_archivo_final = ruta_carpeta_destino.join(nombre_archivo);
+            let mut contador = 1;
+
+            while ruta_archivo_final.exists() {
+                let stem = path.file_stem().unwrap().to_str().unwrap();
+                let ext_str = path.extension().unwrap_or_default().to_str().unwrap();
+
+                let nuevo_nombre = if ext_str.is_empty() {
+                    format!("{}_{}", stem, contador)
+                } else {
+                    format!("{}_{}.{}", stem, contador, ext_str)
+                };
+
+                ruta_archivo_final = ruta_carpeta_destino.join(nuevo_nombre);
+                contador += 1;
+            }
 
             fs::rename(&path, &ruta_archivo_final).expect("No se pudo mover el archivo");
 
