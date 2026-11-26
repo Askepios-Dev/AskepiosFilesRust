@@ -13,13 +13,23 @@ fn main() {
 
             match path.extension() {
                 Some(extension) => {
-                    println!(" -> Extension: {:?}", extension);
+                    let ext = extension.to_str().unwrap_or("");
+
+                    let carpeta_destino = match ext {
+                        "jpg" | "jpeg" | "png" | "gif" => "Imagenes",
+                        "mp4" | "mkv" | "avi" => "Videos",
+                        "mp3" | "flac" | "wav" => "Musica",
+                        "pdf" | "docx" | "txt" | "odt" => "Documentos",
+                        "zip" | "rar" | "tar" | "gz" => "Comprimidos",
+                        _ => "Otros",
+                    };
+
+                    println!(" -> Se movera a: {}", carpeta_destino);
                 }
                 None => {
-                    println!(" -> No tiene extencion...")
+                    println!(" -> No tiene extencion... ira a: Otros");
                 }
             }
-
         }
     }
 }
